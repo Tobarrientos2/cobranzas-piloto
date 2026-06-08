@@ -1,0 +1,19 @@
+piloto — pendientes
+
+[ ] mover signing_secret a Secret Manager (hoy en .env, ok para piloto)
+[ ] healthcheck contra kobra al startup
+[ ] idempotencia en webhooks (clave compuesta conversation_id + evento + timestamp)
+[ ] migracion alembic — hoy uso init_db.py. cuando arranquemos prod
+    versionar el schema. definir si lo hacemos antes del soft launch
+    (vie 19 jun) o despues.
+[ ] retry/dead-letter del webhook handler si la BD esta caida
+[ ] logs estructurados — structlog o loguru
+[ ] parser de CSV con encoding latin1 (excel chileno suele exportar asi)
+[ ] alertas a slack si recibimos >5 webhooks con firma invalida en 1h
+[ ] cargar payment_policy.bank_details desde el panel (no hardcodear)
+
+deuda tecnica que no tocamos en piloto:
+- tests de integracion contra kobra staging
+- coverage report
+- ci/cd (gh actions deploy a cloud run o donde sea)
+- backoff exponencial en el cliente kobra (lo hace el SDK? chequear)
